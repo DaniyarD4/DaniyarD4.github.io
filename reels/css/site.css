@@ -1098,7 +1098,10 @@ section.block::before, .final::before {
 /* телефон: ролик на весь экран, текст поверх, листаем свайпом влево/вправо */
 @media (max-width: 760px) {
   .reels { height: 100vh; height: 100svh; min-height: 620px; background: #000; }
-  .reels::before, .reels-top, .r-arr { display: none; }
+  .reels::before, .reels-top { display: none; }
+  /* листаем кнопками по бокам от «Смотреть ролик», без свайпа */
+  .r-arr { top: auto; bottom: 34px; translate: none; width: 54px; height: 54px; font-size: 20px; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); }
+  .r-arr.prev { left: 16px; } .r-arr.next { right: 16px; }
   .reels-stage { inset: 0; height: auto; touch-action: pan-y; }
   .reel, .reel[data-o="0"] { left: 0; top: 0; width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; transform: translateX(calc(var(--o, 0) * 100%)); z-index: 1; }
   .reel[data-o="far"] { opacity: 1; }
@@ -1116,7 +1119,7 @@ section.block::before, .final::before {
   .ri-label { margin: 10px 0 4px; color: rgba(255,255,255,.6); }
   .ri-title { font-size: 20px; }
   .ri-text { color: rgba(255,255,255,.78); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  .ri-cta { display: flex; justify-content: center; height: 54px; margin-top: 14px; font-size: 15px; }
+  .ri-cta { display: flex; justify-content: center; height: 54px; margin: 14px 62px 0; font-size: 15px; }
 }
 
 /* нажатие на активный ролик — пауза/играть; полоска внизу — перемотка */
