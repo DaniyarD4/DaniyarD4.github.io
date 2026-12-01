@@ -166,12 +166,6 @@
     const stage = $('.reels-stage', reels);
     stage.tabIndex = 0;
     stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') rGo(rAct - 1); if (e.key === 'ArrowRight') rGo(rAct + 1); if (e.key === ' ' && e.target === stage) { e.preventDefault(); togglePlay(rl[rAct]); } });
-    let sx = 0, sy = 0;
-    stage.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
-    stage.addEventListener('pointerup', (e) => {
-      const dx = e.clientX - sx, dy = e.clientY - sy;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) rGo(rAct + (dx < 0 ? 1 : -1));
-    });
     new IntersectionObserver((en) => { rVisible = en[0].isIntersecting; rPlay(); }, { threshold: 0.35 }).observe(reels);
     rLayout(false);
   }
