@@ -2,6 +2,8 @@
 <html lang="ru" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sDpNqQaFh6nyKoHcl0ry6DSRpTonoXOU+hiDxgfPokI='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Данияр Нурсалимов — Reels Maker | Рилсы для кафе, ресторанов и магазинов</title>
 <meta name="description" content="Снимаю рилсы, которые приводят гостей, а не просто набирают лайки. До 4 млн просмотров на лучшем ролике. Идея, сценарий, съёмка, монтаж и съёмка с моим участием в кадре. Астана.">
@@ -25,8 +27,10 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="og.jpg">
+<link rel="preload" href="fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=24">
+<link rel="preload" href="me.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/site.min.css?v=26">
 <script>
   document.documentElement.classList.replace('no-js', 'js');
 </script>
@@ -48,7 +52,7 @@
     <a href="#formats">Форматы</a>
     <a href="#faq">Вопросы</a>
   </div>
-  <a class="cta-top" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener"><i></i>Написать в Instagram</a>
+  <a class="cta-top" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer"><i></i>Написать в Instagram</a>
 </nav>
 
 <!-- 1. Первый экран -->
@@ -84,7 +88,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21.5 3.5L10 14.5M21.5 3.5l-7 17-4.5-6-6.5-4z"/></svg>
           </div>
           <div class="ui-bottom">
-            <div class="ui-user"><img src="me-avatar.jpg" alt="" width="48" height="48">daniyar.217<span class="follow">Подписаться</span></div>
+            <div class="ui-user"><img src="me-avatar.webp" alt="" width="48" height="48">daniyar.217<span class="follow">Подписаться</span></div>
             <p class="ui-cap">Снимаю рилсы, которые приводят гостей</p>
           </div>
           <span class="ui-bar"><i></i></span>
@@ -94,17 +98,17 @@
   </div>
 
   <p class="aside rv" style="--d:.15s"><b>Reels Maker в Астане.</b> Идея, съёмка, монтаж — и я сам в кадре как лицо заведения.</p>
-  <a class="cta rv" style="--d:.2s" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener">Написать в Instagram <i aria-hidden="true">↗</i></a>
+  <a class="cta rv" style="--d:.2s" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer">Написать в Instagram <i aria-hidden="true">↗</i></a>
 
   <p class="thumbs-cap">Что уже снято</p>
   <div class="thumbs">
-    <button type="button" data-videos="cases/pantera.mp4" data-posters="cases/pantera.jpg" aria-label="Ролик для PANTERA"><img src="cases/pantera.jpg" alt="" width="74" height="96"><span><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8z" fill="currentColor"/></svg></span></button>
-    <button type="button" data-videos="cases/chico-1.mp4|cases/chico-2.mp4" data-posters="cases/chico-1.jpg|cases/chico-2.jpg" aria-label="Ролики для Чико"><img src="cases/chico-1.jpg" alt="" width="74" height="96"><span><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8z" fill="currentColor"/></svg></span></button>
-    <button type="button" class="wide" data-videos="cases/yoko-4m.mp4" data-posters="cases/yoko-4m.jpg" aria-label="Ролик для YOKO"><img src="cases/yoko-4m.jpg" alt="" width="150" height="96"><span><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8z" fill="currentColor"/></svg></span></button>
+    <button type="button" data-videos="cases/pantera.mp4" data-posters="cases/pantera.webp" aria-label="Ролик для PANTERA"><img src="cases/pantera.webp" alt="" width="74" height="96"><span><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8z" fill="currentColor"/></svg></span></button>
+    <button type="button" data-videos="cases/chico-1.mp4|cases/chico-2.mp4" data-posters="cases/chico-1.webp|cases/chico-2.webp" aria-label="Ролики для Чико"><img src="cases/chico-1.webp" alt="" width="74" height="96"><span><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8z" fill="currentColor"/></svg></span></button>
+    <button type="button" class="wide" data-videos="cases/yoko-4m.mp4" data-posters="cases/yoko-4m.webp" aria-label="Ролик для YOKO"><img src="cases/yoko-4m.webp" alt="" width="150" height="96"><span><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L8.6 3.9C7.9 3.5 7 4 7 4.8z" fill="currentColor"/></svg></span></button>
   </div>
 
-  <button type="button" class="vcard" data-videos="cases/yoko-4m.mp4" data-posters="cases/yoko-4m.jpg">
-    <span class="pic"><img src="cases/yoko-4m.jpg" alt="" width="76" height="96"><span class="tagnum">4 млн</span></span>
+  <button type="button" class="vcard" data-videos="cases/yoko-4m.mp4" data-posters="cases/yoko-4m.webp">
+    <span class="pic"><img src="cases/yoko-4m.webp" alt="" width="76" height="96"><span class="tagnum">4 млн</span></span>
     <span class="txt"><small>Лучший кейс</small><b>YOKO, Омск</b><span>Магазин азиатских товаров</span><em>Смотреть ролик →</em></span>
   </button>
 
@@ -122,12 +126,12 @@
       </div>
     </div>
     <div class="mh-tiles">
-      <button type="button" class="mh-tile" data-videos="cases/yoko-4m.mp4" data-posters="cases/yoko-4m.jpg"><b class="l">4 млн</b><span>просмотров на лучшем ролике</span></button>
-      <a class="mh-tile" href="https://www.instagram.com/daniyar.217/" target="_blank" rel="noopener"><b>634K</b><span>просмотров в моём блоге</span></a>
+      <button type="button" class="mh-tile" data-videos="cases/yoko-4m.mp4" data-posters="cases/yoko-4m.webp"><b class="l">4 млн</b><span>просмотров на лучшем ролике</span></button>
+      <a class="mh-tile" href="https://www.instagram.com/daniyar.217/" target="_blank" rel="noopener noreferrer"><b>634K</b><span>просмотров в моём блоге</span></a>
       <span class="mh-tile mh-star" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L22.6 17.4 L40 20 L22.6 22.6 L20 40 L17.4 22.6 L0 20 L17.4 17.4 Z"/></svg></span>
     </div>
     <div class="mh-btns">
-      <a class="mh-main" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> Написать в Instagram</a>
+      <a class="mh-main" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> Написать в Instagram</a>
       <a class="mh-ghost" href="#cases">Рилсы</a>
     </div>
   </div>
@@ -139,31 +143,31 @@
   <div class="reels-top"><span class="reels-count"><b>03</b> / 05</span></div>
   <div class="reels-stage">
     <div class="reel" role="group" aria-label="PANTERA · Астана" data-i="0" data-video="cases/pantera.mp4" data-big="Промо" data-label="PANTERA · Астана" data-title="PlayStation-клуб" data-text="Промо акции «Час игры за сторис»: сторис с отметкой клуба — и час игры бесплатно. Идеи, сценарии, съёмка и монтаж.">
-      <img src="cases/pantera.jpg" alt="" width="720" height="1280" loading="lazy">
+      <img src="cases/pantera.webp" alt="" width="720" height="1280" loading="lazy">
       <video muted loop playsinline preload="none"></video>
       <span class="r-badge">Развлечения</span>
       <span class="r-name"><small>PANTERA · Астана</small></span>
     </div>
     <div class="reel" role="group" aria-label="Чико · Омск" data-i="1" data-video="cases/chico-1.mp4" data-big="TikTok" data-label="Чико · Омск" data-title="Сеть ресторанов корейской кухни" data-text="Ролики залетали, гости узнавали меня лично и приходили за этим. Полный цикл, лицо заведения в кадре. Статистика не сохранилась — аккаунт в TikTok закрыт.">
-      <img src="cases/chico-1.jpg" alt="" width="720" height="1280" loading="lazy">
+      <img src="cases/chico-1.webp" alt="" width="720" height="1280" loading="lazy">
       <video muted loop playsinline preload="none"></video>
       <span class="r-badge">Общепит</span>
       <span class="r-name"><small>Чико · Омск</small></span>
     </div>
     <div class="reel" role="group" aria-label="YOKO · Омск" data-i="2" data-video="cases/yoko-4m.mp4" data-big="4 млн" data-label="YOKO · Омск" data-title="Магазин азиатских товаров" data-text="Привести покупателей в офлайн-магазин. Полный цикл, сам в кадре. 129K лайков, 5,9K сохранений.">
-      <img src="cases/yoko-4m.jpg" alt="" width="720" height="1280">
+      <img src="cases/yoko-4m.webp" alt="" width="720" height="1280">
       <video muted loop playsinline preload="none"></video>
       <span class="r-badge">Лучший кейс</span>
       <span class="r-name"><small>YOKO · Омск</small></span>
     </div>
     <div class="reel" role="group" aria-label="Чико · Омск" data-i="3" data-video="cases/chico-2.mp4" data-big="TikTok" data-label="Чико · Омск" data-title="Сеть ресторанов корейской кухни" data-text="Ещё один ролик для сети: узнаваемость через лицо заведения. Статистика не сохранилась — аккаунт в TikTok закрыт.">
-      <img src="cases/chico-2.jpg" alt="" width="720" height="1280" loading="lazy">
+      <img src="cases/chico-2.webp" alt="" width="720" height="1280" loading="lazy">
       <video muted loop playsinline preload="none"></video>
       <span class="r-badge">Общепит</span>
       <span class="r-name"><small>Чико · Омск</small></span>
     </div>
     <div class="reel" role="group" aria-label="Личный блог · Instagram" data-i="4" data-video="" data-big="634K" data-label="Личный блог · Instagram" data-title="Всё сам" data-text="Здесь проверяю форматы, прежде чем снимать их для клиентов. 100% досмотр, 26,8K пересылок.">
-      <img src="cases/blog-stats.jpg" alt="" width="720" height="1280" loading="lazy">
+      <img src="cases/blog-stats.webp" alt="" width="720" height="1280" loading="lazy">
       <video muted loop playsinline preload="none"></video>
       <span class="r-badge">Блог</span>
       <span class="r-name"><small>Личный блог · Instagram</small></span>
@@ -195,13 +199,13 @@
     "works": [
       { "format": "sk", "title": "Мясной сет: скетч", "niche": "Мясо-гриль", "goal": "Поднять охваты",
         "task": "Юмористический скетч для показа мясного сета. Цель: поднять охваты, чтобы о заведении начали узнавать.",
-        "video": "works/meat-sketch.mp4", "poster": "works/meat-sketch.jpg", "dur": "1:31" },
+        "video": "works/meat-sketch.mp4", "poster": "works/meat-sketch.webp", "dur": "1:31" },
       { "format": "ot", "title": "Wipon: отзыв клиента", "niche": "Кассовое оборудование",
         "task": "Видеоотзыв клиента: после пожара в магазине оборудование оказалось рабочим. Графика и титры сделаны в монтаже.",
-        "video": "works/wipon-review.mp4", "poster": "works/wipon-review.jpg", "dur": "0:46" },
+        "video": "works/wipon-review.mp4", "poster": "works/wipon-review.webp", "dur": "0:46" },
       { "format": "ex", "title": "Советы: личный бренд", "niche": "Личный бренд",
         "task": "Экспертный ролик для личного бренда: история и совет с титрами и вставками-перебивками.",
-        "video": "works/expert-talk.mp4", "poster": "works/expert-talk.jpg", "dur": "0:53" }
+        "video": "works/expert-talk.mp4", "poster": "works/expert-talk.webp", "dur": "0:53" }
     ]
   }
   </script>
@@ -255,11 +259,11 @@
     <h2 class="rv">Форматы <span class="hl">работы</span></h2>
     <p class="sub rv">Стоимость назову в переписке — она зависит от задачи и объёма.</p>
     <div class="fmt-list">
-      <div class="fmt-row rv"><span class="cnt">1<small>ролик</small></span><h3>Пробный</h3><p>Познакомиться и посмотреть на результат.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener">Узнать стоимость</a></div>
-      <div class="fmt-row rv"><span class="cnt">4<small>в месяц</small></span><h3>Раз в неделю</h3><p>Аккаунт не простаивает.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener">Узнать стоимость</a></div>
-      <div class="fmt-row rv hl"><span class="cnt">8<small>в месяц</small></span><h3>Дважды в неделю <span class="badge">Оптимально</span></h3><p>С контент-планом на месяц.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener">Узнать стоимость</a></div>
-      <div class="fmt-row rv"><span class="cnt">12<small>в месяц</small></span><h3>Три раза в неделю</h3><p>С контент-планом на месяц.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener">Узнать стоимость</a></div>
-      <div class="fmt-row rv"><span class="cnt">20+<small>в месяц</small></span><h3>Почти каждый день</h3><p>Для сетей и активных аккаунтов.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener">Узнать стоимость</a></div>
+      <div class="fmt-row rv"><span class="cnt">1<small>ролик</small></span><h3>Пробный</h3><p>Познакомиться и посмотреть на результат.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer">Узнать стоимость</a></div>
+      <div class="fmt-row rv"><span class="cnt">4<small>в месяц</small></span><h3>Раз в неделю</h3><p>Аккаунт не простаивает.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer">Узнать стоимость</a></div>
+      <div class="fmt-row rv hl"><span class="cnt">8<small>в месяц</small></span><h3>Дважды в неделю <span class="badge">Оптимально</span></h3><p>С контент-планом на месяц.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer">Узнать стоимость</a></div>
+      <div class="fmt-row rv"><span class="cnt">12<small>в месяц</small></span><h3>Три раза в неделю</h3><p>С контент-планом на месяц.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer">Узнать стоимость</a></div>
+      <div class="fmt-row rv"><span class="cnt">20+<small>в месяц</small></span><h3>Почти каждый день</h3><p>Для сетей и активных аккаунтов.</p><a class="ask-link" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer">Узнать стоимость</a></div>
     </div>
     <p class="sub rv fmt-note">В любом формате могу сниматься сам. Работаю в Астане; выезд и срочный монтаж — отдельно.</p>
   </div>
@@ -292,7 +296,7 @@
         <p class="final-sub rv">Расскажите о заведении — идеи предложу уже в переписке.</p>
         <p class="final-nick rv">Instagram @daniyar.217 · пишите в директ</p>
         <div class="hero-cta rv">
-          <a href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener" class="btn btn-accent">Написать в Instagram <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Написать в Instagram <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -316,6 +320,6 @@
   </div>
 </div>
 
-<script src="js/app.js?v=25"></script>
+<script src="js/app.min.js?v=26" defer></script>
 </body>
 </html>
