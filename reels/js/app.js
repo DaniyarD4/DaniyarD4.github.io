@@ -285,17 +285,10 @@
         .map((c) => '<button type="button" class="w-ch' + (c[0] === flt ? ' on' : '') + '" data-f="' + esc(c[0]) + '">' + (c[3] ? '<i style="background:' + safeColor(c[3]) + '"></i>' : '') + esc(c[1]) + '<em>' + c[2] + '</em></button>').join('');
       $$('.w-ch', chipsEl).forEach((b) => b.addEventListener('click', () => { flt = b.dataset.f; renderChips(); renderGrid(); load(0, false); }));
     };
-    // телефон: ряды по форматам с кнопками ← →, ролик открывается в окне плеера
-    rows.innerHTML = used.map((k) => {
-      const items = W.filter((w) => w.format === k);
-      return '<div class="w-row" style="--c:' + safeColor(F[k].color) + '"><span class="rt"><i></i>' + items.length + ' ' + (items.length === 1 ? 'работа' : 'работ') + '</span><h3>' + esc(F[k].name) + '</h3><p>' + esc(F[k].desc) + '</p><div class="w-rail">'
-        + items.map((w, i) => tileHtml(w, i, false)).join('') + '</div>' + (items.length > 2 ? '<div class="w-rbar"><button type="button" class="w-arr" data-d="-1" aria-label="Назад">←</button><button type="button" class="w-arr" data-d="1" aria-label="Дальше">→</button></div>' : '') + '</div>';
-    }).join('');
-    $$('.w-row', rows).forEach((row, ri) => {
-      const items = W.filter((w) => w.format === used[ri]), rail = $('.w-rail', row);
-      $$('.w-tile', row).forEach((t, i) => t.addEventListener('click', () => openPlayer({ dataset: { videos: items[i].video, posters: items[i].poster } })));
-      $$('.w-rbar .w-arr', row).forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.d * 146, behavior: 'smooth' })));
-    });
+    // телефон: одна сплошная галерея в шахматном порядке, тег формата только на обложке;
+    // ролик открывается в окне плеера
+    rows.innerHTML = '<div class="w-gal">' + W.map((w, i) => tileHtml(w, i, false)).join('') + '</div>';
+    $$('.w-tile', rows).forEach((t, i) => t.addEventListener('click', () => openPlayer({ dataset: { videos: W[i].video, posters: W[i].poster } })));
     renderChips(); renderGrid(); load(0, false);
     // подгружаем только начало файла (метаданные), когда блок близко к экрану: ролик стартует быстрее
     new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { near = true; ob.disconnect(); load(cur, false); } }, { rootMargin: '600px 0px' }).observe(root);
