@@ -1,4 +1,6 @@
 (() => {
+  // защита от показа сайта во фрейме на чужой странице (кликджекинг)
+  if (window.top !== window.self) { try { window.top.location.href = window.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (q, el = document) => el.querySelector(q);
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -209,7 +211,7 @@
   const player = $('.player'), video = player && $('video', player), pnav = player && $('.player-nav', player);
   let list = [];
   const play = (k) => {
-    video.src = list[k].src; video.poster = list[k].poster || '';
+    video.src = list[k].src; video.poster = list[k].poster || ''; video.preload = 'auto'; $('.player-box', player).classList.add('loading');
     $$('button', pnav).forEach((b, i) => b.classList.toggle('on', i === k));
     const p = video.play(); if (p && p.catch) p.catch(() => {});
   };
@@ -221,8 +223,10 @@
     player.classList.add('open'); document.body.style.overflow = 'hidden';
     play(0); $('.player-close', player).focus();
   };
-  const closePlayer = () => { video.pause(); video.removeAttribute('src'); video.load(); player.classList.remove('open'); document.body.style.overflow = ''; rModal = false; rPlay(); };
+  const closePlayer = () => { $('.player-box', player).classList.remove('loading'); video.pause(); video.removeAttribute('src'); video.load(); player.classList.remove('open'); document.body.style.overflow = ''; rModal = false; rPlay(); };
   if (player) {
+    ['playing', 'canplay', 'error'].forEach((ev) => video.addEventListener(ev, () => $('.player-box', player).classList.remove('loading')));
+    video.addEventListener('waiting', () => { if (!video.paused) $('.player-box', player).classList.add('loading'); });
     $$('[data-videos]').forEach((b) => b.addEventListener('click', () => openPlayer(b)));
     $('.player-close', player).addEventListener('click', closePlayer);
     player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
@@ -236,13 +240,16 @@
     const root = $('.works'), scr = $('.w-scr', root), wv = $('video', scr), poster = $('.w-poster', scr);
     const grid = $('.w-grid', root), chipsEl = $('.w-chips', root), det = $('.w-det', root), rows = $('.w-rows', root);
     const arrs = $$('.w-nav .w-arr', root), fmEl = $('.w-fm', root), pfill = $('.w-prog i', scr);
-    let flt = 'all', cur = 0;
+    let flt = 'all', cur = 0, near = false;
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c) ? c : '#cbbcff');
     const list = () => W.filter((w) => flt === 'all' || w.format === flt);
-    const tileHtml = (w, k, on) => '<button type="button" class="w-tile' + (on ? ' on' : '') + '" data-k="' + k + '" aria-label="' + w.title + '" style="--c:' + F[w.format].color + '"><img src="' + w.poster + '" alt="" loading="lazy" width="540" height="960"><span class="tf"><i style="background:' + F[w.format].color + '"></i>' + F[w.format].one + '</span><span class="td">' + w.dur + '</span><span class="tp"></span><span class="tc">' + w.title + '</span></button>';
+    const tileHtml = (w, k, on) => { const c = safeColor(F[w.format].color); return '<button type="button" class="w-tile' + (on ? ' on' : '') + '" data-k="' + k + '" aria-label="' + esc(w.title) + '" style="--c:' + c + '"><img src="' + esc(w.poster) + '" alt="" loading="lazy" decoding="async" width="540" height="960"><span class="tf"><i style="background:' + c + '"></i>' + esc(F[w.format].one) + '</span><span class="td">' + esc(w.dur) + '</span><span class="tp"></span><span class="tc">' + esc(w.title) + '</span></button>'; };
     const load = (k, go) => {
       const l = list(); if (!l.length) return;
       cur = Math.max(0, Math.min(l.length - 1, k)); const w = l[cur];
-      wv.pause(); wv.removeAttribute('src'); wv.load(); scr.classList.remove('playing', 'started');
+      wv.pause(); wv.removeAttribute('src'); wv.load(); scr.classList.remove('playing', 'started', 'loading');
+      if (near) { wv.preload = 'metadata'; wv.src = w.video; }
       poster.src = w.poster; pfill.style.transform = 'scaleX(0)';
       fmEl.textContent = F[w.format].one; fmEl.style.setProperty('--c', F[w.format].color);
       det.innerHTML = '<b></b><span></span><em></em><em></em>';
@@ -255,10 +262,13 @@
     const start = () => {
       const w = list()[cur];
       if (!wv.getAttribute('src')) wv.src = w.video;
-      wv.muted = false; scr.classList.add('started');
+      wv.muted = false; scr.classList.add('started', 'loading'); wv.preload = 'auto';
       const p = wv.play(); if (p && p.catch) p.catch(() => { wv.muted = true; wv.play().catch(() => {}); });
     };
-    wv.addEventListener('playing', () => scr.classList.add('playing'));
+    wv.addEventListener('playing', () => { scr.classList.add('playing'); scr.classList.remove('loading'); });
+    wv.addEventListener('canplay', () => scr.classList.remove('loading'));
+    wv.addEventListener('waiting', () => { if (!wv.paused) scr.classList.add('loading'); });
+    wv.addEventListener('error', () => scr.classList.remove('loading'));
     wv.addEventListener('pause', () => scr.classList.remove('playing'));
     wv.addEventListener('ended', () => scr.classList.remove('playing'));
     wv.addEventListener('timeupdate', () => { if (wv.duration) pfill.style.transform = 'scaleX(' + wv.currentTime / wv.duration + ')'; });
@@ -272,13 +282,13 @@
     const renderChips = () => {
       if (used.length < 2) { chipsEl.style.display = 'none'; return; }
       chipsEl.innerHTML = [['all', 'Все', W.length, '']].concat(used.map((k) => [k, F[k].name, W.filter((w) => w.format === k).length, F[k].color]))
-        .map((c) => '<button type="button" class="w-ch' + (c[0] === flt ? ' on' : '') + '" data-f="' + c[0] + '">' + (c[3] ? '<i style="background:' + c[3] + '"></i>' : '') + c[1] + '<em>' + c[2] + '</em></button>').join('');
+        .map((c) => '<button type="button" class="w-ch' + (c[0] === flt ? ' on' : '') + '" data-f="' + esc(c[0]) + '">' + (c[3] ? '<i style="background:' + safeColor(c[3]) + '"></i>' : '') + esc(c[1]) + '<em>' + c[2] + '</em></button>').join('');
       $$('.w-ch', chipsEl).forEach((b) => b.addEventListener('click', () => { flt = b.dataset.f; renderChips(); renderGrid(); load(0, false); }));
     };
     // телефон: ряды по форматам с кнопками ← →, ролик открывается в окне плеера
     rows.innerHTML = used.map((k) => {
       const items = W.filter((w) => w.format === k);
-      return '<div class="w-row" style="--c:' + F[k].color + '"><span class="rt"><i></i>' + items.length + ' ' + (items.length === 1 ? 'работа' : 'работ') + '</span><h3>' + F[k].name + '</h3><p>' + F[k].desc + '</p><div class="w-rail">'
+      return '<div class="w-row" style="--c:' + safeColor(F[k].color) + '"><span class="rt"><i></i>' + items.length + ' ' + (items.length === 1 ? 'работа' : 'работ') + '</span><h3>' + esc(F[k].name) + '</h3><p>' + esc(F[k].desc) + '</p><div class="w-rail">'
         + items.map((w, i) => tileHtml(w, i, false)).join('') + '</div>' + (items.length > 2 ? '<div class="w-rbar"><button type="button" class="w-arr" data-d="-1" aria-label="Назад">←</button><button type="button" class="w-arr" data-d="1" aria-label="Дальше">→</button></div>' : '') + '</div>';
     }).join('');
     $$('.w-row', rows).forEach((row, ri) => {
@@ -287,5 +297,7 @@
       $$('.w-rbar .w-arr', row).forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.d * 146, behavior: 'smooth' })));
     });
     renderChips(); renderGrid(); load(0, false);
+    // подгружаем только начало файла (метаданные), когда блок близко к экрану: ролик стартует быстрее
+    new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { near = true; ob.disconnect(); load(cur, false); } }, { rootMargin: '600px 0px' }).observe(root);
   }
 })();
