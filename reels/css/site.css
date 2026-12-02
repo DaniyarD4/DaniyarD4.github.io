@@ -1201,3 +1201,12 @@ section.block::before, .final::before {
 .player-box { position: relative; }
 @keyframes vspin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .w-scr.loading::after, .player-box.loading::after { animation-duration: 2s; } }
+
+/* цены в форматах работы */
+.fmt-row .price { font-family: var(--sans); font-weight: 500; font-size: .86em; letter-spacing: -.02em; color: var(--lilac); white-space: nowrap; }
+.fmt-row .price:only-child { font-size: 1em; }
+.fmt-subhead { max-width: 980px; margin: 88px auto 0; }
+.fmt-subhead h3 { font-family: var(--sans); font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -.03em; margin: 10px 0 6px; }
+.fmt-subhead p { color: var(--muted); font-size: 16px; line-height: 1.55; }
+.fmt-list.fmt-list-simple { margin-top: 28px; }
+@media (max-width: 760px) { .fmt-subhead { margin-top: 56px; } .fmt-list.fmt-list-simple { margin-top: 18px; } }
