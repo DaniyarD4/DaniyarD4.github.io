@@ -300,4 +300,28 @@
     // подгружаем только начало файла (метаданные), когда блок близко к экрану: ролик стартует быстрее
     new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { near = true; ob.disconnect(); load(cur, false); } }, { rootMargin: '600px 0px' }).observe(root);
   }
+
+  // ---------- Телефон: меню-бургер ----------
+  const bgr = $('#bgr'), mnav = $('#mnav');
+  if (bgr && mnav) {
+    const setMenu = (on) => {
+      mnav.classList.toggle('open', on); bgr.classList.toggle('open', on);
+      bgr.setAttribute('aria-expanded', String(on)); bgr.setAttribute('aria-label', on ? 'Закрыть меню' : 'Меню');
+      document.body.style.overflow = on ? 'hidden' : '';
+      if (on) bgr.classList.remove('hide');
+      mnav.hidden = false;
+    };
+    bgr.addEventListener('click', () => setMenu(!mnav.classList.contains('open')));
+    $$('a', mnav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && mnav.classList.contains('open')) { setMenu(false); bgr.focus(); } });
+    // прячем кнопку при прокрутке вниз, возвращаем при прокрутке вверх
+    let lastY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY, dy = y - lastY;
+      if (mnav.classList.contains('open')) { lastY = y; return; }
+      if (y < 80 || dy < -8) bgr.classList.remove('hide');
+      else if (dy > 8) bgr.classList.add('hide');
+      lastY = y;
+    }, { passive: true });
+  }
 })();

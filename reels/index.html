@@ -30,7 +30,7 @@
 <link rel="preload" href="fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="me.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/site.min.css?v=29">
+<link rel="stylesheet" href="css/site.min.css?v=30">
 <script>
   document.documentElement.classList.replace('no-js', 'js');
 </script>
@@ -53,6 +53,19 @@
   </div>
   <a class="cta-top" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer"><i></i>Написать в Instagram</a>
 </nav>
+
+<!-- Телефон: бургер вместо верхней плашки; прячется при прокрутке вниз -->
+<button type="button" class="bgr" id="bgr" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><i></i></button>
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="Меню">
+    <a class="l" href="#cases">Работы<small>01</small></a>
+    <a class="l" href="#formats">Форматы<small>02</small></a>
+    <a class="l" href="#faq">Вопросы<small>03</small></a>
+    <a class="l" href="#contacts">Контакты<small>04</small></a>
+  </nav>
+  <a class="go" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer">Написать в Instagram <i>↗</i></a>
+  <p class="nk">@daniyar.217</p>
+</div>
 
 <!-- 1. Первый экран -->
 <header class="vhero" id="top">
@@ -318,6 +331,6 @@
   </div>
 </div>
 
-<script src="js/app.min.js?v=29" defer></script>
+<script src="js/app.min.js?v=30" defer></script>
 </body>
 </html>
