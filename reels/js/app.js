@@ -220,6 +220,7 @@
     list = btn.dataset.videos.split('|').map((v, i) => ({ src: v, poster: posters[i] }));
     pnav.innerHTML = list.length > 1 ? list.map((_, i) => '<button type="button" aria-label="Ролик ' + (i + 1) + '">' + (i + 1) + '</button>').join('') : '';
     $$('button', pnav).forEach((b, i) => b.addEventListener('click', () => play(i)));
+    const pl = $('.player-link', player); if (pl) { pl.hidden = !btn.dataset.link; if (btn.dataset.link) pl.href = btn.dataset.link; }
     player.classList.add('open'); document.body.style.overflow = 'hidden';
     play(0); $('.player-close', player).focus();
   };
@@ -242,6 +243,7 @@
     const arrs = $$('.w-nav .w-arr', root), fmEl = $('.w-fm', root), pfill = $('.w-prog i', scr);
     let flt = 'all', cur = 0, near = false;
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeLink = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && /(^|\.)instagram\.com$/.test(x.hostname) ? x.href : ''; } catch (e) { return ''; } };
     const safeColor = (c) => (/^#[0-9a-f]{3,8}$/i.test(c) ? c : '#cbbcff');
     const list = () => W.filter((w) => flt === 'all' || w.format === flt);
     const tileHtml = (w, k, on) => { const c = safeColor(F[w.format].color); return '<button type="button" class="w-tile' + (on ? ' on' : '') + '" data-k="' + k + '" aria-label="' + esc(w.title) + '" style="--c:' + c + '"><img src="' + esc(w.poster) + '" alt="" loading="lazy" decoding="async" width="540" height="960"><span class="tf"><i style="background:' + c + '"></i>' + esc(F[w.format].one) + '</span><span class="td">' + esc(w.dur) + '</span><span class="tp"></span><span class="tc">' + esc(w.title) + '</span></button>'; };
@@ -252,7 +254,8 @@
       if (near) { wv.preload = 'metadata'; wv.src = w.video; }
       poster.src = w.poster; pfill.style.transform = 'scaleX(0)';
       fmEl.textContent = F[w.format].one; fmEl.style.setProperty('--c', F[w.format].color);
-      det.innerHTML = '<b></b><span></span><em></em><em></em>';
+      det.innerHTML = '<b></b><span></span><em></em><em></em><a class="w-link" target="_blank" rel="noopener noreferrer" hidden></a>';
+      const lk = $('.w-link', det), href = w.link ? safeLink(w.link) : ''; if (href) { lk.href = href; lk.textContent = 'Смотреть в Instagram ↗'; lk.hidden = false; } else lk.remove();
       $('b', det).textContent = w.title; $('span', det).textContent = w.task;
       const ems = $$('em', det); ems[0].textContent = F[w.format].one + ' · ' + w.niche; if (w.goal) ems[1].textContent = 'Цель: ' + w.goal.toLowerCase(); else ems[1].remove();
       $$('.w-tile', grid).forEach((t, i) => t.classList.toggle('on', i === cur));
@@ -288,7 +291,7 @@
     // телефон: одна сплошная галерея в шахматном порядке, тег формата только на обложке;
     // ролик открывается в окне плеера
     rows.innerHTML = '<div class="w-gal">' + W.map((w, i) => tileHtml(w, i, false)).join('') + '</div>';
-    $$('.w-tile', rows).forEach((t, i) => t.addEventListener('click', () => openPlayer({ dataset: { videos: W[i].video, posters: W[i].poster } })));
+    $$('.w-tile', rows).forEach((t, i) => t.addEventListener('click', () => openPlayer({ dataset: { videos: W[i].video, posters: W[i].poster, link: W[i].link ? safeLink(W[i].link) : '' } })));
     renderChips(); renderGrid(); load(0, false);
     // подгружаем только начало файла (метаданные), когда блок близко к экрану: ролик стартует быстрее
     new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { near = true; ob.disconnect(); load(cur, false); } }, { rootMargin: '600px 0px' }).observe(root);

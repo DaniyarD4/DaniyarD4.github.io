@@ -1273,3 +1273,9 @@ section.block::before, .final::before {
   .mnav .nk { margin: 16px 0 0; text-align: center; font-size: 13px; color: var(--dim); }
 }
 @media (prefers-reduced-motion: reduce) { .bgr, .mnav, .bgr i::before, .bgr i::after { transition: none; } }
+
+/* ссылка на оригинал в Instagram */
+.w-det .w-link, .player-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 18px; border-radius: 999px; font: 500 14px var(--sans); color: #06040b; background: rgb(var(--text-rgb)); }
+.w-det .w-link:hover, .player-link:hover { box-shadow: 0 10px 30px -10px rgba(123,77,255,.8); }
+.player-link { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; z-index: 4; margin: 0; width: max-content; box-shadow: 0 10px 30px -10px rgba(0,0,0,.8); }
+.player-link[hidden], .w-det .w-link[hidden] { display: none; }
