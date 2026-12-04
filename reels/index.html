@@ -29,8 +29,9 @@
 <link rel="apple-touch-icon" href="og.jpg">
 <link rel="preload" href="fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="me.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/site.min.css?v=32">
+<link rel="preload" href="me.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 761px)">
+<link rel="preload" href="hero-stone.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 760px)">
+<link rel="stylesheet" href="css/site.min.css?v=33">
 <script>
   document.documentElement.classList.replace('no-js', 'js');
 </script>
@@ -126,26 +127,17 @@
 
   <!-- Первый экран на телефоне: карточка-профиль (на компьютере скрыта) -->
   <div class="mhero">
-    <div class="mh-photo">
-      <picture>
-        <source srcset="me.webp" type="image/webp">
-        <img src="me.jpg" width="900" height="1354" alt="Данияр Нурсалимов">
-      </picture>
-      <span class="mh-chip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L22.6 17.4 L40 20 L22.6 22.6 L20 40 L17.4 22.6 L0 20 L17.4 17.4 Z"/></svg> Reels Maker · Астана</span>
-      <div class="mh-over">
-        <p class="mh-name">Данияр Нурсалимов <i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L22.6 17.4 L40 20 L22.6 22.6 L20 40 L17.4 22.6 L0 20 L17.4 17.4 Z"/></svg></i></p>
-        <p class="mh-title" role="heading" aria-level="1">Рилсы, которые <span>приводят гостей</span></p>
+    <div class="mh-top">
+      <span class="mh-eyebrow">Reels Maker · Астана</span>
+      <p class="mh-title" role="heading" aria-level="1">Продвигаю бизнес <em>контентом</em></p>
+      <p class="mh-sub">Не просто видео, а продажи.</p>
+      <div class="mh-btns">
+        <a class="mh-main" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer">Обсудить проект <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="mh-ghost" href="#cases">Работы</a>
       </div>
     </div>
-    <div class="mh-tiles">
-      <button type="button" class="mh-tile" data-videos="cases/yoko-4m.mp4" data-posters="cases/yoko-4m.webp"><b class="l">4 млн</b><span>просмотров на лучшем ролике</span></button>
-      <a class="mh-tile" href="https://www.instagram.com/daniyar.217/" target="_blank" rel="noopener noreferrer"><b>634K</b><span>просмотров в моём блоге</span></a>
-      <span class="mh-tile mh-star" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L22.6 17.4 L40 20 L22.6 22.6 L20 40 L17.4 22.6 L0 20 L17.4 17.4 Z"/></svg></span>
-    </div>
-    <div class="mh-btns">
-      <a class="mh-main" href="https://ig.me/m/daniyar.217" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> Написать в Instagram</a>
-      <a class="mh-ghost" href="#cases">Рилсы</a>
-    </div>
+    <img class="mh-stone" src="hero-stone.webp" width="780" height="868" alt="Данияр Нурсалимов на экране iPhone среди тёмных камней" fetchpriority="high" decoding="async">
+    <p class="mh-trust">Кафе · магазины · сервисы · личные бренды</p>
   </div>
 </header>
 
@@ -339,6 +331,6 @@
   </div>
 </div>
 
-<script src="js/app.min.js?v=32" defer></script>
+<script src="js/app.min.js?v=33" defer></script>
 </body>
 </html>
