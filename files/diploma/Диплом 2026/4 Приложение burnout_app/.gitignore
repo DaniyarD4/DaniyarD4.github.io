@@ -1,0 +1,5 @@
+# База данных и кэш Python создаются при запуске (init_db), в репозиторий не кладём
+database.db
+database.db-*
+__pycache__/
+*.pyc
