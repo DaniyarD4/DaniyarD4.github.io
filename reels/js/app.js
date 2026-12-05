@@ -86,7 +86,7 @@
   const fillInfo = () => {
     const d = rl[rAct].dataset;
     rEl('.ri-big').textContent = d.big; rEl('.ri-label').textContent = d.label;
-    rEl('.ri-title').textContent = d.title; rEl('.ri-text').textContent = d.text;
+    rEl('.ri-title').textContent = d.title; rEl('.ri-text').textContent = d.text; rEl('.ri-note').textContent = d.note || '';
     const cta = rEl('.ri-cta');
     cta.dataset.mode = d.video ? 'watch' : 'blog';
     rEl('.ri-cta-t').textContent = d.video ? 'Смотреть ролик' : 'Открыть блог в Instagram';
@@ -319,5 +319,16 @@
       else if (dy > 8) bgr.classList.add('hide');
       lastY = y;
     }, { passive: true });
+  }
+
+  // ---------- Телефон: липкая кнопка «Обсудить проект» от «Любых форматов» до «Контактов» ----------
+  const scta = $('#scta'), secAny = $('#anyformat'), secCon = $('#contacts');
+  if (scta && secAny && secCon) {
+    const updCta = () => {
+      const past = secAny.getBoundingClientRect().top < innerHeight * 0.6;
+      const atEnd = secCon.getBoundingClientRect().top < innerHeight * 0.55;
+      scta.classList.toggle('show', past && !atEnd);
+    };
+    addEventListener('scroll', updCta, { passive: true }); addEventListener('resize', updCta); updCta();
   }
 })();
